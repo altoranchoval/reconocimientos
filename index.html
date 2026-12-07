@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reconocimientos 2026 · altorancho</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f4f1ea; --panel:#ffffff; --ink:#22262b; --muted:#6b7280;
+    --azul:#2e5e8c; --azul-d:#244b70; --linea:#e4ddcf; --ok:#2f7d5b;
+    --soft:#eef4f9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Calibri,"Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.4;
+    padding:0 14px env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:22px 0 90px}
+  .center{text-align:center}
+  h1{font-size:26px; margin:0 0 6px; letter-spacing:.3px}
+  h2{font-size:21px; margin:0 0 4px; text-align:center}
+  .hl{color:#fff; background:var(--azul); padding:1px 9px; border-radius:7px; font-weight:800}
+  .sub{color:var(--muted); font-size:15px; text-align:center; margin:0 auto 18px; max-width:520px}
+  .brand{text-align:center; font-weight:700; letter-spacing:3px; font-size:13px; color:var(--azul); text-transform:uppercase; margin-bottom:18px}
+  .logo-wrap{text-align:center; margin:4px 0 18px}
+  #logo-ar{max-width:min(80%,320px); height:auto; mix-blend-mode:multiply}
+  .privez{background:#eef6ee; border:1px solid #cfe3cf; color:#2f5d3a; border-radius:12px; padding:11px 14px; font-size:14px; line-height:1.45; margin:16px 0 18px; text-align:left}
+
+  .card{background:var(--panel); border:1px solid var(--linea); border-radius:16px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.05)}
+
+  .btn{appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700;
+       background:var(--azul); color:#fff; border-radius:12px; padding:14px 22px; font-size:16px; width:100%;
+       transition:background .15s, transform .05s}
+  .btn:hover{background:var(--azul-d)} .btn:active{transform:translateY(1px)}
+  .btn[disabled]{background:#b9c3cd; cursor:not-allowed}
+  .btn.ghost{background:transparent; color:var(--azul); border:1px solid var(--azul)}
+  .btn.ghost:hover{background:var(--soft)}
+  .row{display:flex; gap:10px}
+
+  .search{width:100%; padding:13px 14px; font:inherit; font-size:16px; border:1px solid var(--linea);
+          border-radius:12px; background:#fff; margin-bottom:14px}
+  .search:focus{outline:2px solid var(--soft); border-color:var(--azul)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .chip{appearance:none;border:1px solid var(--linea);background:#fff;color:var(--ink);font:inherit;font-size:13px;
+        font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .12s}
+  .chip:hover{border-color:var(--azul);color:var(--azul)}
+  .chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+  .chip .n{opacity:.7;font-weight:400;margin-left:3px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:12px}
+  .per{background:#fff; border:1px solid var(--linea); border-radius:14px; padding:10px 6px 9px; text-align:center;
+       cursor:pointer; transition:border-color .12s, box-shadow .12s, transform .05s}
+  .per:hover{border-color:var(--azul); box-shadow:0 2px 8px rgba(46,94,140,.15)}
+  .per:active{transform:translateY(1px)}
+  .per.sel{border-color:var(--azul); box-shadow:0 0 0 2px var(--azul) inset}
+  .ph{width:72px;height:72px;border-radius:50%;margin:0 auto 7px;overflow:hidden;background:#dfe3e8;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700}
+  .nm{font-size:13px;font-weight:700;line-height:1.15}
+  .sec{font-size:11px;color:var(--muted);margin-top:2px}
+  .vacio{color:var(--muted);text-align:center;padding:26px 0}
+
+  .sel-big{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid #d6e3ee;border-radius:14px;padding:12px 14px;margin-bottom:16px}
+  .sel-big{align-items:center}
+  .sel-big .ph{width:72px;height:72px;margin:0}
+  .sel-big .nm{font-size:18px} .sel-big .sec{font-size:13px}
+
+  textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--linea);
+           border-radius:12px;resize:vertical;background:#fff}
+  textarea:focus{outline:2px solid var(--soft);border-color:var(--azul)}
+  .cuenta{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+  .inspira{background:#fbf6ea;border:1px solid #efe2c4;color:#6b5a32;border-radius:12px;
+           padding:11px 14px;font-size:14px;line-height:1.5;margin:0 0 14px}
+  .inspira em{font-style:italic;color:#8a6d2f}
+
+  .step{display:none} .step.on{display:block; animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;min-height:24px}
+  .back{background:none;border:0;color:var(--azul);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+  .pasos{font-size:12px;color:var(--muted)}
+
+  .gracias .big{font-size:54px;line-height:1;margin-bottom:8px}
+  .msg-err{background:#fdecec;border:1px solid #f3c2c2;color:#9b2226;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px;display:none}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+  .loading{text-align:center;color:var(--muted);padding:50px 0}
+  .spin{width:34px;height:34px;border:3px solid var(--linea);border-top-color:var(--azul);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ESTADO: cargando -->
+  <div id="st-load" class="loading">
+    <div class="spin"></div>
+    Cargando…
+  </div>
+
+  <!-- PORTADA -->
+  <section id="st-portada" class="step">
+    <div class="logo-wrap">
+      <img id="logo-ar" src="logo.png" alt="altorancho"
+           onerror="this.style.display='none';document.getElementById('brand-txt').style.display='block'">
+      <div id="brand-txt" class="brand" style="display:none">altorancho</div>
+    </div>
+    <div class="card center">
+      <h1>Reconocimientos 2026</h1>
+      <p class="sub">Este fin de año queremos reconocer a las personas que se destacaron este 2026, elegidas por sus propios compañeros y por el equipo de altorancho.</p>
+      <p class="sub">Podés elegir a <strong>cualquier persona de la empresa</strong>. Tu voto queda registrado con tu nombre.</p>
+      <div class="privez">🔒 Nadie va a ver quién votó a quién ni los motivos que escribas. Los resultados quedan guardados y no se comparten. Votá tranquilo/a.</div>
+      <button class="btn" onclick="ir('quien')">Empezar a votar</button>
+    </div>
+    <div class="foot">Tu voto es único: se puede votar una sola vez.</div>
+  </section>
+
+  <!-- PASO 1: ESCRIBÍ TU NOMBRE -->
+  <section id="st-quien" class="step">
+    <div class="topbar"><button class="back" onclick="ir('portada')">‹ Volver</button><span class="pasos">Paso 1 de 3</span></div>
+    <h2>Escribí <span class="hl">TU</span> nombre y apellido</h2>
+    <p class="sub">Primero identificate: poné tu nombre y apellido (los tuyos). Después vas a elegir a quién reconocer.</p>
+    <input id="nombre-propio" class="search" placeholder="Tu nombre y apellido" autocomplete="off" autocapitalize="words" oninput="limpiaErrNombre()">
+    <div id="err-nombre" class="msg-err"></div>
+    <div style="height:8px"></div>
+    <button class="btn" onclick="confirmarNombre()">Siguiente ›</button>
+  </section>
+
+  <!-- PASO 2: ¿A QUIÉN RECONOCÉS? -->
+  <section id="st-aquien" class="step">
+    <div class="topbar"><button class="back" onclick="ir('quien')">‹ Volver</button><span class="pasos">Paso 2 de 3</span></div>
+    <div id="aquien-intro">
+      <h2>¿A quién querés reconocer o destacar de altorancho en 2026?</h2>
+      <p class="sub">Tomate un momento para pensarlo. Vas a elegir a <strong>una sola persona</strong> de toda la empresa, la que realmente quieras resaltar este año.</p>
+      <p class="sub" style="font-weight:600;color:var(--azul)">Puede ser CUALQUIER persona de la empresa: no tiene que ser de tu sector.</p>
+      <div class="inspira">Pensá en esa persona que, por ejemplo, <em>siempre está con una sonrisa y contagia buena energía</em>, <em>siempre está para darte una mano</em>, <em>se la jugó todo el año</em> o <em>hace que el día sea más lindo</em>… Elegí a quien más te marcó este año. 💛</div>
+      <p class="sub">Cuando estés listo/a, tocá el botón: vas a ver a <strong>todo el personal de altorancho</strong> con nombre, apellido y foto. Si querés, podés <strong>filtrar por sector</strong> (los botones de colores) para ver menos personas a la vez y no olvidarte de nadie.</p>
+      <button class="btn" onclick="verLista()">Ya lo pensé — ver a todas las personas ›</button>
+    </div>
+    <div id="aquien-lista" style="display:none">
+      <input id="q-aquien" class="search" placeholder="Buscar persona o sector…" oninput="render('aquien')">
+      <div id="chips-aquien" class="chips"></div>
+      <div id="grid-aquien" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- PASO 3: MOTIVO -->
+  <section id="st-motivo" class="step">
+    <div class="topbar"><button class="back" onclick="ir('aquien')">‹ Volver</button><span class="pasos">Paso 3 de 3</span></div>
+    <h2>¿Por qué la/lo elegís?</h2>
+    <p class="sub">Contanos con tus palabras. Puede ser el motivo que quieras y bien cortito. 😊</p>
+    <div id="sel-votado" class="sel-big"></div>
+    <textarea id="motivo" maxlength="600" placeholder="Escribí acá por qué la/lo elegís…" oninput="cuentaMotivo()"></textarea>
+    <div class="cuenta"><span id="cuenta">0</span>/600</div>
+    <div id="err" class="msg-err"></div>
+    <div style="height:14px"></div>
+    <button id="btn-enviar" class="btn" onclick="enviar()">Enviar mi voto</button>
+  </section>
+
+  <!-- GRACIAS -->
+  <section id="st-gracias" class="step gracias">
+    <div class="card center">
+      <div class="big">🎉</div>
+      <h1>¡Gracias por votar!</h1>
+      <p class="sub" id="gracias-txt">Tu reconocimiento quedó registrado.</p>
+      <button class="btn ghost" onclick="reiniciar()" style="max-width:260px;margin:4px auto 0">Cargar otro voto</button>
+    </div>
+    <div class="foot">altorancho · Reconocimientos 2026</div>
+  </section>
+
+  <!-- YA VOTÓ -->
+  <section id="st-yavoto" class="step gracias">
+    <div class="card center">
+      <div class="big">✅</div>
+      <h1>Ya votaste</h1>
+      <p class="sub">Registramos tu voto anteriormente. Se puede votar una sola vez. ¡Gracias!</p>
+    </div>
+    <div class="foot">altorancho · Reconocimientos 2026</div>
+  </section>
+
+</div>
+
+<script>
+const SB_URL = 'https://ekyblkndqvpqkkewtrlu.supabase.co';
+const SB_KEY = 'sb_publishable_dLPXhaJd5qMVpzoHFMvJEQ_gGns2I1c';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const LS_KEY = 'votacion2026_votante';
+
+let PADRON = [];
+let yo = null;       // {id,nombre}  (lo que escribe el votante)
+let votado = null;   // {id,nombre,sector,foto}
+let filtro = {aquien:''};  // sector seleccionado ('' = todos)
+let SECTOR_COL = {};
+
+function iniciales(n){ const p=(n||'').trim().split(/\s+/); return ((p[0]||'')[0]||'' ) + ((p.length>1?p[p.length-1]:'')[0]||''); }
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function normId(s){ return norm(s).replace(/\s+/g,' ').trim(); }
+
+function buildSectorColors(){
+  const secs=[...new Set(PADRON.map(p=>(p.sector||'Sin sector')))].sort((a,b)=>a.localeCompare(b,'es'));
+  const n=Math.max(secs.length,1);
+  secs.forEach((s,i)=>{
+    const h=Math.round(i*360/n);
+    SECTOR_COL[s]={bg:`hsl(${h},58%,95%)`, border:`hsl(${h},45%,64%)`, ink:`hsl(${h},40%,33%)`};
+  });
+}
+function colSec(s){ return SECTOR_COL[s||'Sin sector'] || {bg:'#fff',border:'#cbd2d9',ink:'#555'}; }
+
+function avatar(p){
+  const c=colSec(p.sector);
+  if(p.foto) return `<div class="ph" style="box-shadow:0 0 0 3px ${c.border}"><img src="${p.foto}" alt="" loading="lazy"></div>`;
+  return `<div class="ph" style="box-shadow:0 0 0 3px ${c.border}"><div class="ini" style="background:${c.border}">${iniciales(p.nombre).toUpperCase()}</div></div>`;
+}
+
+function ir(st){
+  document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));
+  document.getElementById('st-load').style.display='none';
+  document.getElementById('st-'+st).classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(st==='quien'){ const i=document.getElementById('nombre-propio'); if(yo) i.value=yo.nombre; setTimeout(()=>{try{i.focus()}catch(e){}},60); }
+  if(st==='aquien'){
+    document.getElementById('aquien-intro').style.display='block';
+    document.getElementById('aquien-lista').style.display='none';
+    document.getElementById('q-aquien').value=''; filtro.aquien='';
+  }
+}
+
+function verLista(){
+  document.getElementById('aquien-intro').style.display='none';
+  document.getElementById('aquien-lista').style.display='block';
+  buildChips(); render();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function candidatos(){
+  let lista = PADRON;
+  if(yo) lista = lista.filter(p=> normId(p.nombre)!==yo.id); // no te votás a vos mismo
+  return lista;
+}
+
+function sectoresDe(){
+  const m = {};
+  candidatos().forEach(p=>{ const s=(p.sector||'Sin sector'); m[s]=(m[s]||0)+1; });
+  return Object.keys(m).sort((a,b)=>a.localeCompare(b,'es')).map(s=>({sector:s, n:m[s]}));
+}
+
+function buildChips(){
+  const cont = document.getElementById('chips-aquien');
+  const sel = filtro.aquien;
+  let h = `<button class="chip ${sel===''?'on':''}" onclick="filtrarSector('')">Todos</button>`;
+  h += sectoresDe().map(x=>{
+    const c=colSec(x.sector); const on=sel===x.sector;
+    const stl = on ? `background:${c.border};border-color:${c.border};color:#fff`
+                   : `background:${c.bg};border-color:${c.border};color:${c.ink}`;
+    const s = x.sector.replace(/'/g,"\\'");
+    return `<button class="chip" style="${stl}" onclick="filtrarSector('${s}')">${x.sector}<span class="n">${x.n}</span></button>`;
+  }).join('');
+  cont.innerHTML = h;
+}
+
+function filtrarSector(sector){
+  filtro.aquien = sector;
+  buildChips();
+  render();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function render(){
+  const q = norm(document.getElementById('q-aquien').value);
+  const grid = document.getElementById('grid-aquien');
+  let lista = candidatos();
+  if(filtro.aquien) lista = lista.filter(p=>(p.sector||'Sin sector')===filtro.aquien);
+  if(q) lista = lista.filter(p=>norm(p.nombre).includes(q) || norm(p.sector).includes(q));
+  if(!lista.length){ grid.innerHTML='<div class="vacio">No encontramos a nadie con ese nombre.</div>'; return; }
+  grid.innerHTML = lista.map(p=>{
+    const c=colSec(p.sector);
+    return `<div class="per" style="background:${c.bg};border-color:${c.border}" onclick="elegir('${p.id}')">
+      ${avatar(p)}
+      <div class="nm">${p.nombre}</div>
+      <div class="sec" style="color:${c.ink}">${p.sector||''}</div>
+    </div>`;
+  }).join('');
+}
+
+function limpiaErrNombre(){ document.getElementById('err-nombre').style.display='none'; }
+function confirmarNombre(){
+  const inp=document.getElementById('nombre-propio');
+  const v=inp.value.trim().replace(/\s+/g,' ');
+  const err=document.getElementById('err-nombre');
+  if(v.length<4 || v.split(' ').length<2){
+    err.textContent='Escribí tu nombre y apellido completos.'; err.style.display='block'; return;
+  }
+  yo = { id: normId(v), nombre: v };
+  ir('aquien');
+}
+
+function elegir(id){
+  const p = PADRON.find(x=>x.id===id); if(!p) return;
+  votado = p; pintarVotado(); ir('motivo');
+}
+
+function reiniciar(){
+  yo=null; votado=null;
+  try{ document.getElementById('nombre-propio').value=''; }catch(e){}
+  ir('portada');
+}
+
+function pintarVotado(){
+  document.getElementById('sel-votado').innerHTML =
+    `${avatar(votado)}<div><div class="nm">${votado.nombre}</div><div class="sec">${votado.sector||''}</div></div>`;
+  document.getElementById('motivo').value=''; cuentaMotivo();
+}
+function cuentaMotivo(){
+  const v=document.getElementById('motivo').value;
+  document.getElementById('cuenta').textContent=v.length;
+}
+function ponerEj(b){
+  const t=document.getElementById('motivo');
+  t.value=b.textContent.trim();
+  cuentaMotivo(); try{ t.focus(); }catch(e){}
+}
+
+async function enviar(){
+  const err=document.getElementById('err'); err.style.display='none';
+  const motivo=document.getElementById('motivo').value.trim();
+  if(!yo || !votado){ ir('quien'); return; }
+  if(motivo.length<10){ err.textContent='Escribí un motivo (al menos unas palabras) para enviar tu voto.'; err.style.display='block'; return; }
+  const btn=document.getElementById('btn-enviar'); btn.disabled=true; btn.textContent='Enviando…';
+  const { error } = await sb.from('votacion_votos').insert({
+    votante_id: yo.id, votante_nombre: yo.nombre,
+    votado_id: votado.id, votado_nombre: votado.nombre, motivo
+  });
+  if(error){
+    if(error.code==='23505'){ // ya votó
+      try{ localStorage.setItem(LS_KEY, yo.id); }catch(e){}
+      ir('yavoto'); return;
+    }
+    btn.disabled=false; btn.textContent='Enviar mi voto';
+    err.textContent='No pudimos registrar tu voto. Probá de nuevo en un momento.'; err.style.display='block';
+    return;
+  }
+  try{ localStorage.setItem(LS_KEY, yo.id); }catch(e){}
+  document.getElementById('gracias-txt').innerHTML =
+    `Reconociste a <strong>${votado.nombre}</strong>. ¡Gracias por participar!`;
+  ir('gracias');
+}
+
+async function init(){
+  const { data, error } = await sb.from('votacion_padron').select('id,nombre,sector,foto,orden');
+  if(error || !data){
+    document.getElementById('st-load').innerHTML='<div class="vacio">No pudimos cargar la lista. Recargá la página.</div>';
+    return;
+  }
+  PADRON = data.sort((a,b)=> (a.orden-b.orden) || a.nombre.localeCompare(b.nombre,'es'));
+  buildSectorColors();
+  ir('portada');
+}
+init();
+</script>
+</body>
+</html>
